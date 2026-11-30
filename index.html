@@ -518,7 +518,18 @@
             peer.on('error', (err) => {
                 if (err.type === 'unavailable-id') {
                     // Комната занята, значит мы ДРУГ. Подключаемся к хосту.
-                    peer = new Peer({ debug: 1 });
+                peer = new Peer({
+    debug: 1,
+    host: '0.peerjs.com',
+    port: 443,
+    secure: true,
+    config: {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+    }
+});
                     
                     peer.on('open', () => {
                         conn = peer.connect(peerId);
@@ -609,6 +620,17 @@
         document.getElementById('msgInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') sendMessage();
         });
-    </script>
+peer = new Peer(peerId, { 
+    debug: 1,
+    host: '0.peerjs.com',
+    port: 443,
+    secure: true,
+    config: {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+    }
+});
 </body>
 </html>
