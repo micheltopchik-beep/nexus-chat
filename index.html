@@ -3,51 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusChat | Комнаты</title>
+    <title>NexusChat | Локальный тест</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* =========================================
-           ОФОРМЛЕНИЕ (Атмосферный фон)
-           ========================================= */
+        /* Стили оставим те же, что были (атмосферный фон) */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #1a1a2e;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .room-background {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; background-color: #2c3e50; overflow: hidden;
-        }
-
-        /* Окно и свет */
-        .window {
-            position: absolute; top: 8%; right: 8%;
-            width: 320px; height: 420px;
-            background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
-            border-radius: 20px; border: 12px solid #3d566e;
-            box-shadow: 0 0 80px rgba(161, 196, 253, 0.3);
-        }
-        .window::after {
-            content: ''; position: absolute;
-            top: 0; left: 50%; width: 12px; height: 100%; background: #3d566e; transform: translateX(-50%);
-        }
-        .light-ray {
-            position: absolute; top: 0; right: 0;
-            width: 800px; height: 800px;
-            background: radial-gradient(circle at top right, rgba(161, 196, 253, 0.15), transparent 60%);
-            pointer-events: none;
-        }
-
-        /* Пол, Диван, Стол и т.д. */
+        body { font-family: 'Inter', sans-serif; background-color: #1a1a2e; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .room-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background-color: #2c3e50; overflow: hidden; }
+        .window { position: absolute; top: 8%; right: 8%; width: 320px; height: 420px; background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%); border-radius: 20px; border: 12px solid #3d566e; box-shadow: 0 0 80px rgba(161, 196, 253, 0.3); }
+        .window::after { content: ''; position: absolute; top: 0; left: 50%; width: 12px; height: 100%; background: #3d566e; transform: translateX(-50%); }
+        .light-ray { position: absolute; top: 0; right: 0; width: 800px; height: 800px; background: radial-gradient(circle at top right, rgba(161, 196, 253, 0.15), transparent 60%); pointer-events: none; }
         .floor { position: absolute; bottom: 0; left: 0; width: 100%; height: 35%; background: #4e342e; border-top: 5px solid #3e2723; background-image: linear-gradient(90deg, transparent 97%, #3e2723 100%); background-size: 60px 100%; }
         .sofa { position: absolute; bottom: 22%; left: 5%; width: 480px; height: 220px; background: #8e44ad; border-radius: 40px 40px 0 0; box-shadow: inset 0 -25px 0 rgba(0,0,0,0.15), 0 20px 40px rgba(0,0,0,0.4); }
         .sofa::before, .sofa::after { content: ''; position: absolute; bottom: 0; width: 35px; height: 100%; background: #71368a; border-radius: 20px; }
@@ -69,16 +36,12 @@
         .shelf { position: absolute; top: 25%; left: 8%; width: 220px; height: 12px; background: #3e2723; box-shadow: 0 8px 15px rgba(0,0,0,0.4); }
         .shelf::before { content: ''; position: absolute; top: 12px; left: 10px; width: 200px; height: 70px; background: linear-gradient(90deg, #e74c3c 0%, #e74c3c 15%, transparent 15%, transparent 17%, #3498db 17%, #3498db 32%, transparent 32%, transparent 34%, #f1c40f 34%, #f1c40f 49%, transparent 49%, transparent 51%, #2ecc71 51%, #2ecc71 66%, transparent 66%, transparent 68%, #9b59b6 68%, #9b59b6 83%); border-radius: 3px; }
 
-        /* =========================================
-           ИНТЕРФЕЙС ЧАТА
-           ========================================= */
         .app-container { width: 100%; max-width: 650px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 28px; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; height: 85vh; max-height: 850px; position: relative; z-index: 10; overflow: hidden; animation: appFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes appFadeIn { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
         
         .screen { display: none; flex-direction: column; height: 100%; }
         .screen.active { display: flex; }
 
-        /* Экран входа */
         .join-box { padding: 50px; display: flex; flex-direction: column; justify-content: center; height: 100%; align-items: center; text-align: center; }
         .join-box h2 { color: white; font-size: 2.2rem; margin-bottom: 10px; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.4); }
         .join-box p { color: rgba(255, 255, 255, 0.7); margin-bottom: 35px; font-size: 1rem; }
@@ -89,44 +52,34 @@
         .join-box button:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5); }
         .join-box button:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
-        /* Шапка чата */
         .chat-header { padding: 20px 30px; background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
         .chat-title { color: #fff; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 12px; }
         .room-badge { font-size: 0.8rem; font-weight: 600; background: rgba(255, 255, 255, 0.15); padding: 5px 12px; border-radius: 20px; color: #a1c4fd; }
         .leave-btn { background: rgba(255, 255, 255, 0.1); border: none; color: white; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.2s; font-family: inherit; }
         .leave-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
-        /* Сообщения */
         .chat-messages { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth; }
         .chat-messages::-webkit-scrollbar { width: 6px; }
         .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
-        
         .message { max-width: 80%; padding: 14px 20px; border-radius: 18px; color: white; font-size: 0.95rem; line-height: 1.5; position: relative; word-wrap: break-word; animation: messageSlide 0.3s ease-out forwards; }
         @keyframes messageSlide { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         .message.received { background: rgba(255, 255, 255, 0.15); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
         .message.received .msg-author { font-size: 0.75rem; color: #a1c4fd; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
         .message.sent { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); }
-        
         .msg-time { display: block; font-size: 0.65rem; color: rgba(255, 255, 255, 0.5); margin-top: 6px; text-align: right; }
         .message.sent .msg-time { color: rgba(255,255,255,0.7); }
         
-        .sys-msg { text-align: center; color: rgba(255,255,255,0.6); font-size: 0.85rem; width: 100%; margin: 10px 0; font-style: italic; background: rgba(0,0,0,0.1); padding: 8px; border-radius: 10px; }
-
-        /* Поле ввода */
         .chat-input-area { padding: 20px 25px; background: rgba(0, 0, 0, 0.25); border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; gap: 15px; align-items: center; }
         .chat-input-area input { flex: 1; padding: 16px 22px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; color: white; font-size: 1rem; outline: none; transition: 0.3s; font-family: inherit; }
         .chat-input-area input:focus { background: rgba(255, 255, 255, 0.15); border-color: #667eea; }
         .chat-input-area input::placeholder { color: rgba(255, 255, 255, 0.4); }
         .chat-input-area button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; transition: 0.2s; flex-shrink: 0; box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); }
         .chat-input-area button:hover { transform: scale(1.1) rotate(10deg); }
-        .chat-input-area button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
         @media (max-width: 700px) {
             .app-container { height: 100vh; border-radius: 0; max-height: none; }
-            .window { width: 150px; height: 200px; top: 5%; right: 5%; }
-            .sofa { width: 280px; height: 130px; bottom: 10%; left: 2%; }
-            .table { display: none; }
-            .shelf { left: 2%; top: 15%; width: 120px; }
+            .window, .table, .shelf { display: none; }
+            .sofa { width: 100%; left: 0; bottom: 10%; }
             .chat-messages { padding: 20px; }
             .join-box { padding: 30px; }
         }
@@ -134,30 +87,14 @@
 </head>
 <body>
 
-    <!-- Фон -->
     <div class="room-background">
-        <div class="window"></div>
-        <div class="light-ray"></div>
-        <div class="shelf"></div>
-        <div class="sofa">
-            <div class="sofa-cushion"></div>
-            <div class="sofa-cushion-2"></div>
-        </div>
+        <div class="window"></div><div class="light-ray"></div><div class="shelf"></div>
+        <div class="sofa"><div class="sofa-cushion"></div><div class="sofa-cushion-2"></div></div>
         <div class="floor"></div>
-        <div class="table">
-            <div class="monitor">
-                <div class="monitor-screen">NEXUS</div>
-                <div class="monitor-stand"></div>
-                <div class="monitor-base"></div>
-            </div>
-            <div class="keyboard"></div>
-            <div class="gamepad"></div>
-        </div>
+        <div class="table"><div class="monitor"><div class="monitor-screen">NEXUS</div><div class="monitor-stand"></div><div class="monitor-base"></div></div><div class="keyboard"></div><div class="gamepad"></div></div>
     </div>
 
-    <!-- Интерфейс -->
     <div class="app-container">
-        <!-- Экран входа -->
         <div class="screen active" id="joinScreen">
             <div class="join-box">
                 <h2>NexusChat</h2>
@@ -168,13 +105,10 @@
             </div>
         </div>
 
-        <!-- Экран чата -->
         <div class="screen" id="chatScreen">
             <div class="chat-header">
-                <div class="chat-title">
-                    💬 NexusChat <span class="room-badge" id="displayRoom">Комната: -</span>
-                </div>
-                <button class="leave-btn" onclick="leaveRoom()">Выйти</button>
+                <div class="chat-title">💬 NexusChat <span class="room-badge" id="displayRoom">Комната: -</span></div>
+                <button class="leave-btn" onclick="location.reload()">Выйти</button>
             </div>
             <div class="chat-messages" id="chatMessages"></div>
             <div class="chat-input-area">
@@ -184,30 +118,12 @@
         </div>
     </div>
 
-    <!-- Модуль Firebase -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-        import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
-
-        // ⚠️ ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ FIREBASE (Шаг 1.7) ⚠️
-       const firebaseConfig = {
-  apiKey: "AIzaSyBtFgp446yi_mikLaK4SgzckAZA22piH08",
-  authDomain: "nexuschat-953aa.firebaseapp.com",
-  databaseURL: "https://nexuschat-953aa-default-rtdb.firebaseio.com",
-  projectId: "nexuschat-953aa",
-  storageBucket: "nexuschat-953aa.firebasestorage.app",
-  messagingSenderId: "147593808867",
-  appId: "1:147593808867:web:346d6878f51a6129afeed6"
-};
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
+    <script>
         let myName = "";
         let currentRoom = "";
-        let messagesRef = null;
+        let broadcastChannel = null;
 
-        window.joinRoom = function() {
+        function joinRoom() {
             myName = document.getElementById('userName').value.trim();
             currentRoom = document.getElementById('roomCode').value.trim();
 
@@ -216,45 +132,35 @@
                 return;
             }
 
-            const joinBtn = document.getElementById('joinBtn');
-            joinBtn.textContent = 'Подключение...';
-            joinBtn.disabled = true;
+            // Создаем канал связи с именем комнаты
+            broadcastChannel = new BroadcastChannel('nexus_room_' + currentRoom);
+
+            // Слушаем сообщения от других вкладок
+            broadcastChannel.onmessage = (event) => {
+                const data = event.data;
+                addMessage(data.text, data.name, false);
+            };
 
             // Переключаем экран
             document.getElementById('joinScreen').classList.remove('active');
             document.getElementById('chatScreen').classList.add('active');
             document.getElementById('displayRoom').textContent = 'Комната: ' + currentRoom;
             
-            // Включаем поле ввода
             document.getElementById('msgInput').disabled = false;
             document.getElementById('sendBtn').disabled = false;
             document.getElementById('msgInput').focus();
-
-            // Подключаемся к базе данных этой комнаты
-            messagesRef = ref(db, 'rooms/' + currentRoom + '/messages');
-            
-            // Слушаем новые сообщения
-            onChildAdded(messagesRef, (snapshot) => {
-                const data = snapshot.val();
-                addMessage(data.text, data.name, data.name === myName);
-            });
         }
 
-        window.leaveRoom = function() {
-            location.reload();
-        }
-
-        window.sendMessage = function() {
+        function sendMessage() {
             const input = document.getElementById('msgInput');
             const text = input.value.trim();
-            if (!text || !messagesRef) return;
+            if (!text) return;
 
-            push(messagesRef, {
-                name: myName,
-                text: text,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
+            // Отправляем сообщение в канал
+            broadcastChannel.postMessage({ name: myName, text: text });
 
+            // Добавляем себе
+            addMessage(text, myName, true);
             input.value = '';
             input.focus();
         }
@@ -276,9 +182,8 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        // Отправка по Enter
         document.getElementById('msgInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') window.sendMessage();
+            if (e.key === 'Enter') sendMessage();
         });
     </script>
 </body>
