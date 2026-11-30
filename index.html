@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knight Bookmarks</title>
+    <style>
+        :root {
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --accent: #3498db;
+            --danger: #e74c3c;
+            --border: #e0e6ed;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .input-group input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--accent);
+        }
+        .input-group button {
+            padding: 12px 20px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+        .input-group button:hover {
+            background-color: #2980b9;
+        }
+        .search-box {
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+        ul {
+            list-style: none;
+        }
+        .bookmark-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: box-shadow 0.2s;
+        }
+        .bookmark-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .bookmark-info {
+            overflow: hidden;
+        }
+        .bookmark-info a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+        .bookmark-info a:hover {
+            text-decoration: underline;
+        }
+        .bookmark-info .url {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            word-break: break-all;
+            margin-top: 2px;
+        }
+        .delete-btn {
+            background-color: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        .delete-btn:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #95a5a6;
+            padding: 20px;
+            font-style: italic;
+        }
+        @media (max-width: 500px) {
+            .input-group { flex-direction: column; }
+            .bookmark-item { flex-direction: column; align-items: flex-start; }
+            .delete-btn { margin-left: 0; margin-top: 10px; align-self: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛡️ Knight Bookmarks</h1>
+
+    <div class="input-group">
+        <input type="text" id="siteName" placeholder="Название сайта">
+        <input type="url" id="siteUrl" placeholder="https://example.com">
+        <button onclick="addBookmark()">Добавить</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Поиск по названию..." oninput="renderBookmarks()">
+    </div>
+
+    <ul id="bookmarkList">
+        <!-- Закладки будут появляться здесь -->
+    </ul>
+</div>
+
+<script>
+    let bookmarks = JSON.parse(localStorage.getItem('myBookmarks')) || [];
+
+    function saveToStorage() {
+        localStorage.setItem('myBookmarks', JSON.stringify(bookmarks));
+    }
+
+    function addBookmark() {
+        const nameInput = document.getElementById('siteName');
+        const urlInput = document.getElementById('siteUrl');
+        const name = nameInput.value.trim();
+        let url = urlInput.value.trim();
+
+        if (!name || !url) {
+            alert('Пожалуйста, заполните оба поля.');
+            return;
+        }
+
+        if (!/^https?:\/\//i.test(url)) {
+            url = 'https://' + url;
+        }
+
+        const bookmark = {
+            id: Date.now(),
+            name: name,
+            url: url
+        };
+
+        bookmarks.push(bookmark);
+        saveToStorage();
+        
+        nameInput.value = '';
+        urlInput.value = '';
+        renderBookmarks();
+    }
+
+    function deleteBookmark(id) {
+        if (confirm('Вы уверены, что хотите удалить эту закладку?')) {
+            bookmarks = bookmarks.filter(b => b.id !== id);
+            saveToStorage();
+            renderBookmarks();
+        }
+    }
+
+    function renderBookmarks() {
+        const list = document.getElementById('bookmarkList');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+        
+        const filtered = bookmarks.filter(b => 
+            b.name.toLowerCase().includes(searchTerm)
+        );
+
+        list.innerHTML = '';
+
+        if (filtered.length === 0) {
+            list.innerHTML = '<li class="empty-msg">Закладок не найдено. Добавьте первую!</li>';
+            return;
+        }
+
+        filtered.sort((a, b) => b.id - a.id);
+
+        filtered.forEach(bookmark => {
+            const li = document.createElement('li');
+            li.className = 'bookmark-item';
+            li.innerHTML = `
+                <div class="bookmark-info">
+                    <a href="${bookmark.url}" target="_blank" rel="noopener noreferrer">${bookmark.name}</a>
+                    <div class="url">${bookmark.url}</div>
+                </div>
+                <button class="delete-btn" onclick="deleteBookmark(${bookmark.id})">Удалить</button>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    renderBookmarks();
+
+    document.getElementById('siteUrl').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') addBookmark();
+    });
+    document.getElementById('siteName').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') addBookmark();
+    });
+</script>
+
+</body>
+</html>
