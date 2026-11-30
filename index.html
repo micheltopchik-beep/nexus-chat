@@ -3,618 +3,555 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriCompare — Сравнение продуктов</title>
+    <title>NexusChat | Твой уголок</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* --- Цветовые схемы --- */
-        :root {
-            --bg-body: #f8fafc;
-            --bg-sidebar: #ffffff;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --accent: #059669; /* Изумрудный */
-            --accent-light: #ecfdf5;
-            --accent-hover: #047857;
-            --danger: #ef4444;
-            --border: #e2e8f0;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-            --input-bg: #f8fafc;
-            --transition: all 0.2s ease;
-        }
-
-        body.dark-theme {
-            --bg-body: #0f172a;
-            --bg-sidebar: #1e293b;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #10b981;
-            --accent-light: #064e3b;
-            --accent-hover: #34d399;
-            --danger: #f87171;
-            --border: #334155;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
-            --shadow-lg: 0 10px 15px rgba(0,0,0,0.5);
-            --input-bg: #0f172a;
-        }
-
-        /* --- Базовые стили --- */
+        /* --- Сброс и базовые стили --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
             font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.5;
-            display: flex;
+            background-color: #1a1a2e; /* Темный фон на случай, если CSS не загрузится */
             min-height: 100vh;
-            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
         }
 
-        /* --- Боковая панель (Sidebar) --- */
-        .sidebar {
-            width: 320px;
-            background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border);
-            padding: 30px 25px;
+        /* =========================================
+           НАРИСОВАННЫЙ ФОН (CSS Room)
+           ========================================= */
+        .room-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #2c3e50; /* Цвет стены */
+            overflow: hidden;
+            transition: filter 0.5s ease;
+        }
+
+        /* Окно со светом */
+        .window {
+            position: absolute;
+            top: 10%; right: 10%;
+            width: 300px; height: 400px;
+            background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
+            border-radius: 20px;
+            border: 10px solid #3d566e;
+            box-shadow: 0 0 50px rgba(161, 196, 253, 0.4);
+        }
+        .window::after {
+            content: ''; position: absolute;
+            top: 0; left: 50%; width: 10px; height: 100%; background: #3d566e; transform: translateX(-50%);
+        }
+
+        /* Пол */
+        .floor {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 35%;
+            background: #4e342e; /* Цвет дерева */
+            border-top: 4px solid #3e2723;
+            background-image: linear-gradient(90deg, transparent 95%, #3e2723 100%);
+            background-size: 50px 100%;
+        }
+
+        /* Диван */
+        .sofa {
+            position: absolute;
+            bottom: 20%; left: 5%;
+            width: 450px; height: 200px;
+            background: #8e44ad; /* Фиолетовый диван */
+            border-radius: 40px 40px 0 0;
+            box-shadow: inset 0 -20px 0 rgba(0,0,0,0.1), 0 20px 30px rgba(0,0,0,0.3);
+        }
+        .sofa::before, .sofa::after {
+            content: ''; position: absolute;
+            bottom: 0; width: 30px; height: 100%;
+            background: #71368a; border-radius: 20px;
+        }
+        .sofa::before { left: -20px; }
+        .sofa::after { right: -20px; }
+        .sofa-cushion {
+            position: absolute; top: 20px; left: 30px;
+            width: 150px; height: 80px; background: #9b59b6;
+            border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .sofa-cushion-2 {
+            position: absolute; top: 20px; right: 30px;
+            width: 150px; height: 80px; background: #9b59b6;
+            border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Стол */
+        .table {
+            position: absolute;
+            bottom: 20%; right: 15%;
+            width: 400px; height: 15px;
+            background: #5d4037; border-radius: 5px;
+            box-shadow: 0 15px 20px rgba(0,0,0,0.4);
+        }
+        .table::before, .table::after {
+            content: ''; position: absolute;
+            top: 15px; width: 20px; height: 150px;
+            background: #3e2723;
+        }
+        .table::before { left: 20px; }
+        .table::after { right: 20px; }
+
+        /* ПК (Монитор) */
+        .monitor {
+            position: absolute;
+            bottom: calc(20% + 15px); right: calc(15% + 100px);
+            width: 200px; height: 130px;
+            background: #111; border-radius: 10px;
+            border: 5px solid #222;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        .monitor-screen {
+            width: 100%; height: 100%;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            border-radius: 5px;
+            display: flex; justify-content: center; align-items: center;
+            color: #00e5ff; font-weight: bold; font-size: 1.5rem; letter-spacing: 2px;
+            text-shadow: 0 0 10px #00e5ff;
+            animation: screenPulse 3s infinite alternate;
+        }
+        @keyframes screenPulse {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+        .monitor-stand {
+            position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 30px; background: #222;
+        }
+        .monitor-base {
+            position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 5px; background: #222; border-radius: 3px;
+        }
+
+        /* Игровая консоль и клавиатура */
+        .keyboard {
+            position: absolute;
+            bottom: calc(20% + 15px); right: calc(15% + 120px);
+            width: 160px; height: 20px;
+            background: #2c3e50; border-radius: 5px;
+            border-top: 3px solid #1abc9c;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .gamepad {
+            position: absolute;
+            bottom: calc(20% + 20px); right: calc(15% + 40px);
+            width: 60px; height: 30px;
+            background: #e74c3c; border-radius: 20px;
+            transform: rotate(-15deg);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+        .gamepad::before, .gamepad::after {
+            content: ''; position: absolute;
+            top: 5px; width: 15px; height: 15px;
+            background: #c0392b; border-radius: 50%;
+        }
+        .gamepad::before { left: -8px; }
+        .gamepad::after { right: -8px; }
+
+        /* Полка с играми */
+        .shelf {
+            position: absolute;
+            top: 30%; left: 10%;
+            width: 200px; height: 10px;
+            background: #3e2723;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .shelf::before {
+            content: ''; position: absolute;
+            top: 10px; left: 10px;
+            width: 180px; height: 60px;
+            background: 
+                linear-gradient(90deg, 
+                    #e74c3c 0%, #e74c3c 15%, 
+                    transparent 15%, transparent 17%,
+                    #3498db 17%, #3498db 32%,
+                    transparent 32%, transparent 34%,
+                    #f1c40f 34%, #f1c40f 49%,
+                    transparent 49%, transparent 51%,
+                    #2ecc71 51%, #2ecc71 66%,
+                    transparent 66%, transparent 68%,
+                    #9b59b6 68%, #9b59b6 83%
+                );
+            border-radius: 2px;
+        }
+
+        /* Освещение (свет из окна) */
+        .light-ray {
+            position: absolute;
+            top: 0; right: 0;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle at top right, rgba(161, 196, 253, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* =========================================
+           ИНТЕРФЕЙС ЧАТА
+           ========================================= */
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            transition: var(--transition);
+            height: 80vh;
+            max-height: 800px;
+            position: relative;
             z-index: 10;
+            overflow: hidden;
+            animation: appFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 40px;
-            text-decoration: none;
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--accent);
-            color: white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
+        @keyframes appFadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .form-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .input-group {
-            margin-bottom: 16px;
-        }
-        .input-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-main);
-        }
-        .input-group input {
-            width: 100%;
-            padding: 12px 14px;
-            background-color: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            outline: none;
-            transition: var(--transition);
-            font-family: inherit;
-        }
-        .input-group input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-light);
-        }
-
-        .grid-inputs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 14px;
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            margin-top: 10px;
-            font-family: inherit;
-            box-shadow: var(--shadow-md);
-        }
-        .btn-submit:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* --- Основной контент --- */
-        .main-content {
-            flex: 1;
-            margin-left: 320px;
-            padding: 40px;
-            max-width: 1200px;
-        }
-
-        .top-bar {
+        .chat-header {
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
         }
-        .page-title {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        
-        .theme-toggle {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: 500;
+        .chat-title {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 8px;
-            transition: var(--transition);
-            box-shadow: var(--shadow-sm);
-            font-family: inherit;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
-        .theme-toggle:hover {
-            background-color: var(--input-bg);
-        }
-
-        /* --- Сетка карточек --- */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 25px;
+        .chat-title span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            background: #2ecc71;
+            padding: 2px 8px;
+            border-radius: 12px;
+            text-shadow: none;
         }
 
-        .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            transition: var(--transition);
-            box-shadow: var(--shadow-sm);
-            position: relative;
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
-            animation: fadeUp 0.4s ease forwards;
+            gap: 15px;
+            scroll-behavior: smooth;
         }
+        .chat-messages::-webkit-scrollbar { width: 6px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(15px); }
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 16px;
+            color: white;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            position: relative;
+            animation: messageSlide 0.3s ease-out forwards;
+            word-wrap: break-word;
+        }
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--accent);
+        /* Чужие сообщения */
+        .message.received {
+            background: rgba(255, 255, 255, 0.15);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
         }
-
-        .product-card.is-best {
-            border: 2px solid var(--accent);
-            background: linear-gradient(to bottom right, var(--bg-card), var(--accent-light));
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-        
-        .product-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.3;
-        }
-        .product-price-tag {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--accent);
-            white-space: nowrap;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 10px;
-        }
-
-        .delete-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-            padding: 4px;
-            transition: var(--transition);
-        }
-        .delete-btn:hover { color: var(--danger); }
-
-        /* --- Характеристики --- */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .stat-item {
-            background: var(--bg-body);
-            padding: 12px 10px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .stat-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 700;
+        .message.received .msg-author {
+            font-size: 0.75rem;
+            color: #a1c4fd;
+            font-weight: 600;
             margin-bottom: 4px;
         }
-        .stat-value {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-main);
+
+        /* Мои сообщения */
+        .message.sent {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
         }
 
-        .price-per-100 {
-            margin-top: auto;
-            background: var(--bg-body);
-            padding: 12px;
-            border-radius: 10px;
+        /* Время сообщения */
+        .msg-time {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+            text-align: right;
+        }
+        .message.sent .msg-time { color: rgba(255,255,255,0.7); }
+
+        .chat-input-area {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
-            justify-content: space-between;
+            gap: 12px;
             align-items: center;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            border: 1px dashed var(--border);
         }
-        .price-per-100 strong {
-            color: var(--text-main);
-            font-size: 1.1rem;
+        .chat-input-area input {
+            flex: 1;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
         }
-        .is-best .price-per-100 strong {
-            color: var(--accent);
+        .chat-input-area input::placeholder { color: rgba(255, 255, 255, 0.5); }
+        .chat-input-area input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
         }
-
-        .total-info {
-            margin-top: 15px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        /* --- Футер --- */
-        .footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-        .footer strong {
-            color: var(--text-main);
-        }
-
-        /* --- Пустое состояние --- */
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 60px 20px;
-            background: var(--bg-card);
-            border: 2px dashed var(--border);
-            border-radius: 16px;
-            color: var(--text-muted);
-        }
-        .empty-state h3 {
-            color: var(--text-main);
+        .chat-input-area button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
             font-size: 1.2rem;
-            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+        .chat-input-area button:hover {
+            transform: scale(1.1) rotate(10deg);
         }
 
-        /* --- Адаптивность --- */
-        @media (max-width: 900px) {
-            body { flex-direction: column; }
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-                padding: 20px;
+        /* =========================================
+           СВЕТЛАЯ ТЕМА (Класс на body)
+           ========================================= */
+        body.light-mode .room-background {
+            filter: brightness(1.5) contrast(0.9);
+        }
+        body.light-mode .app-container {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        body.light-mode .chat-header,
+        body.light-mode .chat-input-area {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        body.light-mode .chat-title, 
+        body.light-mode .message.received { color: #1a1a2e; }
+        body.light-mode .message.received { background: rgba(255, 255, 255, 0.6); }
+        body.light-mode .chat-input-area input {
+            background: rgba(255, 255, 255, 0.5);
+            color: #1a1a2e;
+            border-color: rgba(0,0,0,0.1);
+        }
+        body.light-mode .chat-input-area input::placeholder { color: rgba(0,0,0,0.4); }
+        body.light-mode .msg-time { color: rgba(0,0,0,0.4); }
+        body.light-mode .theme-btn { color: #1a1a2e; background: rgba(0,0,0,0.1); }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .app-container {
+                height: 100vh;
+                border-radius: 0;
+                max-height: none;
             }
-            .main-content { margin-left: 0; padding: 20px; }
-            .products-grid { grid-template-columns: 1fr; }
+            .window { width: 150px; height: 200px; top: 5%; right: 5%; }
+            .sofa { width: 250px; height: 120px; bottom: 10%; }
+            .table { display: none; }
+            .shelf { left: 2%; top: 20%; width: 100px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Боковая панель -->
-    <aside class="sidebar">
-        <a href="#" class="logo">
-            <div class="logo-icon">🥗</div>
-            NutriCompare
-        </a>
+    <!-- Фон: Нарисованная комната -->
+    <div class="room-background">
+        <div class="window"></div>
+        <div class="light-ray"></div>
+        <div class="shelf"></div>
+        <div class="sofa">
+            <div class="sofa-cushion"></div>
+            <div class="sofa-cushion-2"></div>
+        </div>
+        <div class="floor"></div>
+        <div class="table">
+            <div class="monitor">
+                <div class="monitor-screen">NEXUS</div>
+                <div class="monitor-stand"></div>
+                <div class="monitor-base"></div>
+            </div>
+            <div class="keyboard"></div>
+            <div class="gamepad"></div>
+        </div>
+    </div>
 
-        <div class="form-title">Добавить продукт</div>
-        
-        <div class="input-group">
-            <label>Название</label>
-            <input type="text" id="pName" placeholder="Например: Куриное филе">
+    <!-- Интерфейс чата -->
+    <div class="app-container">
+        <div class="chat-header">
+            <div class="chat-title">
+                💬 NexusChat <span>Online</span>
+            </div>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Сменить свет">🌙</button>
         </div>
 
-        <div class="grid-inputs">
-            <div class="input-group">
-                <label>Цена (₽)</label>
-                <input type="number" id="pPrice" placeholder="150">
-            </div>
-            <div class="input-group">
-                <label>Вес (г)</label>
-                <input type="number" id="pWeight" placeholder="500">
-            </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Сообщения будут здесь -->
         </div>
 
-        <div class="grid-inputs">
-            <div class="input-group">
-                <label>Ккал / 100г</label>
-                <input type="number" id="pKcal" placeholder="165">
-            </div>
-            <div class="input-group">
-                <label>Белки / 100г</label>
-                <input type="number" id="pProtein" placeholder="31">
-            </div>
-            <div class="input-group">
-                <label>Жиры / 100г</label>
-                <input type="number" id="pFat" placeholder="3.6">
-            </div>
+        <div class="chat-input-area">
+            <input type="text" id="msgInput" placeholder="Напиши что-нибудь другу..." autocomplete="off">
+            <button onclick="sendMessage()">➤</button>
         </div>
-
-        <button class="btn-submit" onclick="addProduct()">Добавить продукт</button>
-    </aside>
-
-    <!-- Основной контент -->
-    <main class="main-content">
-        <div class="top-bar">
-            <h1 class="page-title">Сравнение продуктов</h1>
-            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-                <span id="themeIcon">🌙</span> <span id="themeText">Темная тема</span>
-            </button>
-        </div>
-
-        <div class="products-grid" id="productList">
-            <!-- Карточки будут здесь -->
-        </div>
-
-        <footer class="footer">
-            Сделано с любовью к здоровому питанию. <br>
-            <strong>Автор: Boomix</strong>
-        </footer>
-    </main>
+    </div>
 
 <script>
-    // --- 1. Логика смены темы ---
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeText = document.getElementById('themeText');
-    
-    function updateThemeUI(isDark) {
-        if (isDark) {
-            themeIcon.textContent = '☀️';
-            themeText.textContent = 'Светлая тема';
-        } else {
-            themeIcon.textContent = '🌙';
-            themeText.textContent = 'Темная тема';
-        }
-    }
-
-    const currentTheme = localStorage.getItem('theme');
-    if (currentTheme === 'dark') {
-        document.body.classList.add('dark-theme');
-        updateThemeUI(true);
+    // --- Логика смены темы ---
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('nexusTheme') === 'light') {
+        document.body.classList.add('light-mode');
+        themeBtn.textContent = '☀️';
     }
 
     function toggleTheme() {
-        document.body.classList.toggle('dark-theme');
-        const isDark = document.body.classList.contains('dark-theme');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        updateThemeUI(isDark);
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('nexusTheme', isLight ? 'light' : 'dark');
+        themeBtn.textContent = isLight ? '☀️' : '🌙';
     }
 
-    // --- 2. Логика продуктов ---
-    let products = JSON.parse(localStorage.getItem('myProducts')) || [];
+    // --- Логика чата ---
+    let messages = JSON.parse(localStorage.getItem('nexusMessages')) || [];
 
-    function saveToStorage() {
-        localStorage.setItem('myProducts', JSON.stringify(products));
+    function saveMessages() {
+        localStorage.setItem('nexusMessages', JSON.stringify(messages));
     }
 
-    function addProduct() {
-        const name = document.getElementById('pName').value.trim();
-        const price = parseFloat(document.getElementById('pPrice').value);
-        const weight = parseFloat(document.getElementById('pWeight').value);
-        const kcal = parseFloat(document.getElementById('pKcal').value);
-        const protein = parseFloat(document.getElementById('pProtein').value);
-        const fat = parseFloat(document.getElementById('pFat').value);
+    function formatTime(date) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
 
-        if (!name || isNaN(price) || isNaN(weight) || isNaN(kcal) || isNaN(protein) || isNaN(fat)) {
-            alert('Пожалуйста, заполните все поля числами (кроме названия).');
+    function renderMessages() {
+        const container = document.getElementById('chatMessages');
+        container.innerHTML = '';
+
+        if (messages.length === 0) {
+            container.innerHTML = `<div style="text-align:center; color:rgba(255,255,255,0.5); margin-top:20px; font-size:0.9rem;">
+                Чат пуст. Напиши первое сообщение!
+            </div>`;
             return;
         }
 
-        const product = {
+        messages.forEach(msg => {
+            const div = document.createElement('div');
+            // Если отправитель "Я", то это твое сообщение, иначе - друга
+            div.className = `message ${msg.sender === 'Я' ? 'sent' : 'received'}`;
+            
+            div.innerHTML = `
+                ${msg.sender !== 'Я' ? `<div class="msg-author">${msg.sender}</div>` : ''}
+                <div>${msg.text}</div>
+                <span class="msg-time">${msg.time}</span>
+            `;
+            container.appendChild(div);
+        });
+
+        // Скролл вниз
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // --- Логика отправки ---
+    // Для имитации переписки с другом, мы будем отправлять сообщения от "Я"
+    // Но для проверки, как выглядит чужое сообщение, я добавил кнопку-симулятор ниже.
+    
+    function sendMessage() {
+        const input = document.getElementById('msgInput');
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        // Здесь ты можешь сделать выбор имени, а пока жестко "Я"
+        const newMessage = {
             id: Date.now(),
-            name: name,
-            price: price,
-            weight: weight,
-            kcal: kcal,
-            protein: protein,
-            fat: fat
+            sender: 'Я',
+            text: text,
+            time: formatTime(new Date())
         };
 
-        products.push(product);
-        saveToStorage();
-        renderProducts();
-        
-        // Очистка полей
-        document.getElementById('pName').value = '';
-        document.getElementById('pPrice').value = '';
-        document.getElementById('pWeight').value = '';
-        document.getElementById('pKcal').value = '';
-        document.getElementById('pProtein').value = '';
-        document.getElementById('pFat').value = '';
-        
-        // На мобилках поднимаем скролл вверх к списку
-        if(window.innerWidth < 900) {
-            document.getElementById('productList').scrollIntoView({ behavior: 'smooth' });
-        }
+        messages.push(newMessage);
+        saveMessages();
+        renderMessages();
+        input.value = '';
+        input.focus();
     }
 
-    function deleteProduct(id) {
-        if (confirm('Вы уверены, что хотите удалить этот продукт?')) {
-            products = products.filter(p => p.id !== id);
-            saveToStorage();
-            renderProducts();
-        }
-    }
-
-    // --- 3. Логика отрисовки ---
-    function renderProducts() {
-        const list = document.getElementById('productList');
-        list.innerHTML = '';
-
-        if (products.length === 0) {
-            list.innerHTML = `
-                <div class="empty-state">
-                    <h3>Пока пусто</h3>
-                    <p>Добавьте свой первый продукт через панель слева, чтобы начать сравнение.</p>
-                </div>
-            `;
-            return;
-        }
-
-        // Вычисляем цену за 100 грамм
-        let minPricePer100g = Infinity;
-        products.forEach(p => {
-            p.pricePer100g = (p.price / p.weight) * 100;
-            if (p.pricePer100g < minPricePer100g) {
-                minPricePer100g = p.pricePer100g;
-            }
-        });
-
-        // Сортируем по цене за 100 грамм
-        const sortedProducts = [...products].sort((a, b) => a.pricePer100g - b.pricePer100g);
-
-        sortedProducts.forEach(product => {
-            const isBest = product.pricePer100g === minPricePer100g;
-            
-            // Общие показатели в упаковке
-            const totalKcal = (product.kcal / 100) * product.weight;
-            const totalProtein = (product.protein / 100) * product.weight;
-            const totalFat = (product.fat / 100) * product.weight;
-
-            const card = document.createElement('div');
-            card.className = `product-card ${isBest ? 'is-best' : ''}`;
-            
-            card.innerHTML = `
-                <div class="card-header">
-                    <div>
-                        ${isBest ? '<div class="badge">Выгодно</div>' : ''}
-                        <div class="product-name">${product.name}</div>
-                    </div>
-                    <div style="text-align: right;">
-                        <div class="product-price-tag">${product.price} ₽</div>
-                        <div style="font-size: 0.8rem; color: var(--text-muted);">за ${product.weight} г</div>
-                    </div>
-                </div>
-
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <div class="stat-label">Ккал</div>
-                        <div class="stat-value">${product.kcal}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Белки</div>
-                        <div class="stat-value">${product.protein}г</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Жиры</div>
-                        <div class="stat-value">${product.fat}г</div>
-                    </div>
-                </div>
-
-                <div class="price-per-100">
-                    <span>Цена за 100г:</span>
-                    <strong>${product.pricePer100g.toFixed(2)} ₽</strong>
-                </div>
-
-                <div class="total-info">
-                    <strong>Всего в упаковке:</strong> ${Math.round(totalKcal)} ккал · Б: ${totalProtein.toFixed(1)}г · Ж: ${totalFat.toFixed(1)}г
-                </div>
-
-                <button class="delete-btn" onclick="deleteProduct(${product.id})" title="Удалить продукт" style="position: absolute; top: 15px; right: 15px;">✕</button>
-            `;
-            list.appendChild(card);
-        });
-    }
+    // Отправка по Enter
+    document.getElementById('msgInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendMessage();
+    });
 
     // Инициализация
-    renderProducts();
+    renderMessages();
 
-    // Добавление по Enter
-    const inputs = document.querySelectorAll('input');
-    inputs.forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') addProduct();
+    // --- Симулятор друга (для проверки, нажми в консоли или добавь кнопку) ---
+    // Если хочешь проверить, как выглядят чужие сообщения, раскомментируй код ниже
+    /*
+    function simulateFriendMessage() {
+        const friendTexts = ["Привет! Как дела?", "Смотри, я нашел крутой сайт!", "Поиграем в игры?", "Согласен, дизайн огонь!"];
+        const randomText = friendTexts[Math.floor(Math.random() * friendTexts.length)];
+        
+        messages.push({
+            id: Date.now(),
+            sender: 'Друг',
+            text: randomText,
+            time: formatTime(new Date())
         });
-    });
+        saveMessages();
+        renderMessages();
+    }
+    // Вызови simulateFriendMessage() в консоли браузера (F12), чтобы друг написал тебе.
+    */
 </script>
 
 </body>
