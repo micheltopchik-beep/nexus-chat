@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusChat | Твой уголок</title>
+    <title>NexusChat | Комнаты</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =========================================
-           ОФОРМЛЕНИЕ ФОНА (Комната с диваном)
+           ОФОРМЛЕНИЕ (Атмосферный фон)
            ========================================= */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: #1a1a2e;
             min-height: 100vh;
             display: flex;
@@ -24,11 +24,8 @@
         }
 
         .room-background {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background-color: #2c3e50;
-            overflow: hidden;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background-color: #2c3e50; overflow: hidden;
         }
 
         /* Окно и свет */
@@ -36,8 +33,7 @@
             position: absolute; top: 8%; right: 8%;
             width: 320px; height: 420px;
             background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
-            border-radius: 20px;
-            border: 12px solid #3d566e;
+            border-radius: 20px; border: 12px solid #3d566e;
             box-shadow: 0 0 80px rgba(161, 196, 253, 0.3);
         }
         .window::after {
@@ -51,362 +47,77 @@
             pointer-events: none;
         }
 
-        /* Пол */
-        .floor {
-            position: absolute; bottom: 0; left: 0; width: 100%; height: 35%;
-            background: #4e342e;
-            border-top: 5px solid #3e2723;
-            background-image: linear-gradient(90deg, transparent 97%, #3e2723 100%);
-            background-size: 60px 100%;
-        }
-
-        /* Диван */
-        .sofa {
-            position: absolute; bottom: 22%; left: 5%;
-            width: 480px; height: 220px;
-            background: #8e44ad;
-            border-radius: 40px 40px 0 0;
-            box-shadow: inset 0 -25px 0 rgba(0,0,0,0.15), 0 20px 40px rgba(0,0,0,0.4);
-        }
-        .sofa::before, .sofa::after {
-            content: ''; position: absolute; bottom: 0;
-            width: 35px; height: 100%; background: #71368a; border-radius: 20px;
-        }
-        .sofa::before { left: -25px; } 
-        .sofa::after { right: -25px; }
-        .sofa-cushion {
-            position: absolute; top: 25px; left: 35px;
-            width: 160px; height: 90px; background: #9b59b6; border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .sofa-cushion-2 {
-            position: absolute; top: 25px; right: 35px;
-            width: 160px; height: 90px; background: #9b59b6; border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        /* Стол с ПК */
-        .table {
-            position: absolute; bottom: 22%; right: 10%;
-            width: 450px; height: 18px; background: #5d4037; border-radius: 6px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
-        }
-        .table::before, .table::after {
-            content: ''; position: absolute; top: 18px;
-            width: 25px; height: 180px; background: #3e2723;
-        }
-        .table::before { left: 30px; } 
-        .table::after { right: 30px; }
-
-        /* Монитор */
-        .monitor {
-            position: absolute; bottom: calc(22% + 18px); right: calc(10% + 120px);
-            width: 240px; height: 150px;
-            background: #111; border-radius: 12px; border: 6px solid #222;
-            box-shadow: 0 0 40px rgba(0, 229, 255, 0.15);
-        }
-        .monitor-screen {
-            width: 100%; height: 100%;
-            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
-            border-radius: 6px;
-            display: flex; justify-content: center; align-items: center;
-            color: #00e5ff; font-weight: 800; font-size: 1.8rem; letter-spacing: 3px;
-            text-shadow: 0 0 15px #00e5ff;
-            animation: screenPulse 4s infinite alternate;
-        }
+        /* Пол, Диван, Стол и т.д. */
+        .floor { position: absolute; bottom: 0; left: 0; width: 100%; height: 35%; background: #4e342e; border-top: 5px solid #3e2723; background-image: linear-gradient(90deg, transparent 97%, #3e2723 100%); background-size: 60px 100%; }
+        .sofa { position: absolute; bottom: 22%; left: 5%; width: 480px; height: 220px; background: #8e44ad; border-radius: 40px 40px 0 0; box-shadow: inset 0 -25px 0 rgba(0,0,0,0.15), 0 20px 40px rgba(0,0,0,0.4); }
+        .sofa::before, .sofa::after { content: ''; position: absolute; bottom: 0; width: 35px; height: 100%; background: #71368a; border-radius: 20px; }
+        .sofa::before { left: -25px; } .sofa::after { right: -25px; }
+        .sofa-cushion { position: absolute; top: 25px; left: 35px; width: 160px; height: 90px; background: #9b59b6; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .sofa-cushion-2 { position: absolute; top: 25px; right: 35px; width: 160px; height: 90px; background: #9b59b6; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .table { position: absolute; bottom: 22%; right: 10%; width: 450px; height: 18px; background: #5d4037; border-radius: 6px; box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        .table::before, .table::after { content: ''; position: absolute; top: 18px; width: 25px; height: 180px; background: #3e2723; }
+        .table::before { left: 30px; } .table::after { right: 30px; }
+        .monitor { position: absolute; bottom: calc(22% + 18px); right: calc(10% + 120px); width: 240px; height: 150px; background: #111; border-radius: 12px; border: 6px solid #222; box-shadow: 0 0 40px rgba(0, 229, 255, 0.15); }
+        .monitor-screen { width: 100%; height: 100%; background: linear-gradient(45deg, #0f2027, #203a43, #2c5364); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #00e5ff; font-weight: 800; font-size: 1.8rem; letter-spacing: 3px; text-shadow: 0 0 15px #00e5ff; animation: screenPulse 4s infinite alternate; }
         @keyframes screenPulse { from { opacity: 0.8; } to { opacity: 1; } }
-        .monitor-stand {
-            position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%);
-            width: 50px; height: 35px; background: #222;
-        }
-        .monitor-base {
-            position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
-            width: 100px; height: 6px; background: #222; border-radius: 4px;
-        }
-
-        /* Клавиатура и геймпад */
-        .keyboard {
-            position: absolute; bottom: calc(22% + 18px); right: calc(10% + 130px);
-            width: 180px; height: 22px; background: #2c3e50; border-radius: 6px;
-            border-top: 4px solid #1abc9c; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-        }
-        .gamepad {
-            position: absolute; bottom: calc(22% + 22px); right: calc(10% + 40px);
-            width: 70px; height: 35px; background: #e74c3c; border-radius: 25px;
-            transform: rotate(-15deg); box-shadow: 0 6px 12px rgba(0,0,0,0.5);
-        }
-        .gamepad::before, .gamepad::after {
-            content: ''; position: absolute; top: 6px;
-            width: 18px; height: 18px; background: #c0392b; border-radius: 50%;
-        }
-        .gamepad::before { left: -10px; } 
-        .gamepad::after { right: -10px; }
-
-        /* Полка с играми */
-        .shelf {
-            position: absolute; top: 25%; left: 8%;
-            width: 220px; height: 12px; background: #3e2723;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
-        }
-        .shelf::before {
-            content: ''; position: absolute; top: 12px; left: 10px;
-            width: 200px; height: 70px;
-            background: linear-gradient(90deg, 
-                #e74c3c 0%, #e74c3c 15%, transparent 15%, transparent 17%,
-                #3498db 17%, #3498db 32%, transparent 32%, transparent 34%,
-                #f1c40f 34%, #f1c40f 49%, transparent 49%, transparent 51%,
-                #2ecc71 51%, #2ecc71 66%, transparent 66%, transparent 68%,
-                #9b59b6 68%, #9b59b6 83%
-            );
-            border-radius: 3px;
-        }
+        .monitor-stand { position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); width: 50px; height: 35px; background: #222; }
+        .monitor-base { position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); width: 100px; height: 6px; background: #222; border-radius: 4px; }
+        .keyboard { position: absolute; bottom: calc(22% + 18px); right: calc(10% + 130px); width: 180px; height: 22px; background: #2c3e50; border-radius: 6px; border-top: 4px solid #1abc9c; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+        .gamepad { position: absolute; bottom: calc(22% + 22px); right: calc(10% + 40px); width: 70px; height: 35px; background: #e74c3c; border-radius: 25px; transform: rotate(-15deg); box-shadow: 0 6px 12px rgba(0,0,0,0.5); }
+        .gamepad::before, .gamepad::after { content: ''; position: absolute; top: 6px; width: 18px; height: 18px; background: #c0392b; border-radius: 50%; }
+        .gamepad::before { left: -10px; } .gamepad::after { right: -10px; }
+        .shelf { position: absolute; top: 25%; left: 8%; width: 220px; height: 12px; background: #3e2723; box-shadow: 0 8px 15px rgba(0,0,0,0.4); }
+        .shelf::before { content: ''; position: absolute; top: 12px; left: 10px; width: 200px; height: 70px; background: linear-gradient(90deg, #e74c3c 0%, #e74c3c 15%, transparent 15%, transparent 17%, #3498db 17%, #3498db 32%, transparent 32%, transparent 34%, #f1c40f 34%, #f1c40f 49%, transparent 49%, transparent 51%, #2ecc71 51%, #2ecc71 66%, transparent 66%, transparent 68%, #9b59b6 68%, #9b59b6 83%); border-radius: 3px; }
 
         /* =========================================
-           ИНТЕРФЕЙС ЧАТА (Матовое стекло)
+           ИНТЕРФЕЙС ЧАТА
            ========================================= */
-        .app-container {
-            width: 100%;
-            max-width: 650px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 28px;
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
-            display: flex;
-            flex-direction: column;
-            height: 85vh;
-            max-height: 850px;
-            position: relative;
-            z-index: 10;
-            overflow: hidden;
-            animation: appFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes appFadeIn {
-            from { opacity: 0; transform: translateY(40px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
+        .app-container { width: 100%; max-width: 650px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 28px; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; height: 85vh; max-height: 850px; position: relative; z-index: 10; overflow: hidden; animation: appFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes appFadeIn { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        
         .screen { display: none; flex-direction: column; height: 100%; }
         .screen.active { display: flex; }
 
         /* Экран входа */
-        .join-box {
-            padding: 50px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: 100%;
-            align-items: center;
-            text-align: center;
-        }
-        .join-box h2 {
-            color: white;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            font-weight: 800;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-        .join-box p {
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 35px;
-            font-size: 1rem;
-        }
-        .join-box input {
-            width: 100%;
-            max-width: 320px;
-            padding: 16px 22px;
-            margin-bottom: 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 14px;
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            text-align: center;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
-        .join-box input:focus {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
-        }
+        .join-box { padding: 50px; display: flex; flex-direction: column; justify-content: center; height: 100%; align-items: center; text-align: center; }
+        .join-box h2 { color: white; font-size: 2.2rem; margin-bottom: 10px; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .join-box p { color: rgba(255, 255, 255, 0.7); margin-bottom: 35px; font-size: 1rem; }
+        .join-box input { width: 100%; max-width: 320px; padding: 16px 22px; margin-bottom: 15px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 14px; color: white; font-size: 1rem; outline: none; text-align: center; transition: all 0.3s; font-family: inherit; }
+        .join-box input:focus { background: rgba(255, 255, 255, 0.15); border-color: #667eea; box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2); }
         .join-box input::placeholder { color: rgba(255,255,255,0.5); }
-        .join-box button {
-            width: 100%;
-            max-width: 320px;
-            padding: 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            border-radius: 14px;
-            color: white;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-            font-family: inherit;
-        }
-        .join-box button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5);
-        }
+        .join-box button { width: 100%; max-width: 320px; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 14px; color: white; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); font-family: inherit; }
+        .join-box button:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5); }
+        .join-box button:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
         /* Шапка чата */
-        .chat-header {
-            padding: 20px 30px;
-            background: rgba(0, 0, 0, 0.25);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .chat-title {
-            color: #fff;
-            font-size: 1.3rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .room-badge {
-            font-size: 0.8rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 5px 12px;
-            border-radius: 20px;
-            color: #a1c4fd;
-        }
-        .leave-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: 0.2s;
-            font-family: inherit;
-        }
+        .chat-header { padding: 20px 30px; background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
+        .chat-title { color: #fff; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+        .room-badge { font-size: 0.8rem; font-weight: 600; background: rgba(255, 255, 255, 0.15); padding: 5px 12px; border-radius: 20px; color: #a1c4fd; }
+        .leave-btn { background: rgba(255, 255, 255, 0.1); border: none; color: white; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.2s; font-family: inherit; }
         .leave-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
         /* Сообщения */
-        .chat-messages {
-            flex: 1;
-            padding: 30px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            scroll-behavior: smooth;
-        }
+        .chat-messages { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth; }
         .chat-messages::-webkit-scrollbar { width: 6px; }
         .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
         
-        .message {
-            max-width: 80%;
-            padding: 14px 20px;
-            border-radius: 18px;
-            color: white;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            position: relative;
-            word-wrap: break-word;
-            animation: messageSlide 0.3s ease-out forwards;
-        }
-        @keyframes messageSlide {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .message { max-width: 80%; padding: 14px 20px; border-radius: 18px; color: white; font-size: 0.95rem; line-height: 1.5; position: relative; word-wrap: break-word; animation: messageSlide 0.3s ease-out forwards; }
+        @keyframes messageSlide { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .message.received { background: rgba(255, 255, 255, 0.15); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+        .message.received .msg-author { font-size: 0.75rem; color: #a1c4fd; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .message.sent { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); }
         
-        .message.received {
-            background: rgba(255, 255, 255, 0.15);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-        .message.received .msg-author {
-            font-size: 0.75rem;
-            color: #a1c4fd;
-            font-weight: 700;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .message.sent {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
-        }
-        
-        .msg-time {
-            display: block;
-            font-size: 0.65rem;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 6px;
-            text-align: right;
-        }
+        .msg-time { display: block; font-size: 0.65rem; color: rgba(255, 255, 255, 0.5); margin-top: 6px; text-align: right; }
         .message.sent .msg-time { color: rgba(255,255,255,0.7); }
         
-        .sys-msg {
-            text-align: center;
-            color: rgba(255,255,255,0.6);
-            font-size: 0.85rem;
-            width: 100%;
-            margin: 10px 0;
-            font-style: italic;
-            background: rgba(0,0,0,0.1);
-            padding: 8px;
-            border-radius: 10px;
-        }
+        .sys-msg { text-align: center; color: rgba(255,255,255,0.6); font-size: 0.85rem; width: 100%; margin: 10px 0; font-style: italic; background: rgba(0,0,0,0.1); padding: 8px; border-radius: 10px; }
 
         /* Поле ввода */
-        .chat-input-area {
-            padding: 20px 25px;
-            background: rgba(0, 0, 0, 0.25);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-        .chat-input-area input {
-            flex: 1;
-            padding: 16px 22px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 50px;
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-            font-family: inherit;
-        }
-        .chat-input-area input:focus {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: #667eea;
-        }
+        .chat-input-area { padding: 20px 25px; background: rgba(0, 0, 0, 0.25); border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; gap: 15px; align-items: center; }
+        .chat-input-area input { flex: 1; padding: 16px 22px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; color: white; font-size: 1rem; outline: none; transition: 0.3s; font-family: inherit; }
+        .chat-input-area input:focus { background: rgba(255, 255, 255, 0.15); border-color: #667eea; }
         .chat-input-area input::placeholder { color: rgba(255, 255, 255, 0.4); }
-        .chat-input-area button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            color: white;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: 0.2s;
-            flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
-        }
+        .chat-input-area button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; transition: 0.2s; flex-shrink: 0; box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); }
         .chat-input-area button:hover { transform: scale(1.1) rotate(10deg); }
         .chat-input-area button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -423,7 +134,7 @@
 </head>
 <body>
 
-    <!-- Фон: Атмосферная комната -->
+    <!-- Фон -->
     <div class="room-background">
         <div class="window"></div>
         <div class="light-ray"></div>
@@ -473,15 +184,30 @@
         </div>
     </div>
 
-    <!-- Подключаем PeerJS -->
-    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    <script>
-        let peer = null;
-        let conn = null;
+    <!-- Модуль Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+        // ⚠️ ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ FIREBASE (Шаг 1.7) ⚠️
+       const firebaseConfig = {
+  apiKey: "AIzaSyBtFgp446yi_mikLaK4SgzckAZA22piH08",
+  authDomain: "nexuschat-953aa.firebaseapp.com",
+  databaseURL: "https://nexuschat-953aa-default-rtdb.firebaseio.com",
+  projectId: "nexuschat-953aa",
+  storageBucket: "nexuschat-953aa.firebasestorage.app",
+  messagingSenderId: "147593808867",
+  appId: "1:147593808867:web:346d6878f51a6129afeed6"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
         let myName = "";
         let currentRoom = "";
+        let messagesRef = null;
 
-        function joinRoom() {
+        window.joinRoom = function() {
             myName = document.getElementById('userName').value.trim();
             currentRoom = document.getElementById('roomCode').value.trim();
 
@@ -494,99 +220,41 @@
             joinBtn.textContent = 'Подключение...';
             joinBtn.disabled = true;
 
-            // Создаем ID комнаты на основе её кода
-            const peerId = 'nexus-room-v2-' + currentRoom;
-
-            peer = new Peer(peerId, { debug: 1 });
-
-            peer.on('open', (id) => {
-                // Мы ХОСТ
-                showChatScreen();
-                addSystemMessage('Вы создали комнату. Ждем друга...');
-                
-                peer.on('connection', (incomingConn) => {
-                    if (conn) {
-                        incomingConn.close(); // Отклоняем третьего
-                        return;
-                    }
-                    conn = incomingConn;
-                    setupConnection();
-                    addSystemMessage('Друг подключился к комнате!');
-                });
-            });
-
-            peer.on('error', (err) => {
-                if (err.type === 'unavailable-id') {
-                    // Комната занята, значит мы ДРУГ. Подключаемся к хосту.
-                peer = new Peer({
-    debug: 1,
-    host: '0.peerjs.com',
-    port: 443,
-    secure: true,
-    config: {
-        iceServers: [
-            { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun1.l.google.com:19302' }
-        ]
-    }
-});
-                    
-                    peer.on('open', () => {
-                        conn = peer.connect(peerId);
-                        setupConnection();
-                        showChatScreen();
-                        addSystemMessage('Вы подключились к комнате!');
-                    });
-                } else {
-                    alert('Ошибка подключения: ' + err);
-                    joinBtn.textContent = 'Войти в комнату';
-                    joinBtn.disabled = false;
-                }
-            });
-        }
-
-        function setupConnection() {
-            conn.on('open', () => {
-                document.getElementById('msgInput').disabled = false;
-                document.getElementById('sendBtn').disabled = false;
-                document.getElementById('msgInput').focus();
-            });
-
-            conn.on('data', (data) => {
-                if (data.type === 'message') {
-                    addMessage(data.text, data.name, false);
-                }
-            });
-
-            conn.on('close', () => {
-                addSystemMessage('Друг покинул комнату.');
-                document.getElementById('msgInput').disabled = true;
-                document.getElementById('sendBtn').disabled = true;
-            });
-        }
-
-        function showChatScreen() {
+            // Переключаем экран
             document.getElementById('joinScreen').classList.remove('active');
             document.getElementById('chatScreen').classList.add('active');
             document.getElementById('displayRoom').textContent = 'Комната: ' + currentRoom;
+            
+            // Включаем поле ввода
+            document.getElementById('msgInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            document.getElementById('msgInput').focus();
+
+            // Подключаемся к базе данных этой комнаты
+            messagesRef = ref(db, 'rooms/' + currentRoom + '/messages');
+            
+            // Слушаем новые сообщения
+            onChildAdded(messagesRef, (snapshot) => {
+                const data = snapshot.val();
+                addMessage(data.text, data.name, data.name === myName);
+            });
         }
 
-        function leaveRoom() {
-            if (conn) conn.close();
-            if (peer) peer.destroy();
+        window.leaveRoom = function() {
             location.reload();
         }
 
-        function sendMessage() {
+        window.sendMessage = function() {
             const input = document.getElementById('msgInput');
             const text = input.value.trim();
-            if (!text) return;
+            if (!text || !messagesRef) return;
 
-            if (conn && conn.open) {
-                conn.send({ type: 'message', text: text, name: myName });
-            }
+            push(messagesRef, {
+                name: myName,
+                text: text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
 
-            addMessage(text, myName, true);
             input.value = '';
             input.focus();
         }
@@ -608,29 +276,10 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        function addSystemMessage(text) {
-            const container = document.getElementById('chatMessages');
-            const div = document.createElement('div');
-            div.className = 'sys-msg';
-            div.textContent = text;
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
-
+        // Отправка по Enter
         document.getElementById('msgInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
+            if (e.key === 'Enter') window.sendMessage();
         });
-peer = new Peer(peerId, { 
-    debug: 1,
-    host: '0.peerjs.com',
-    port: 443,
-    secure: true,
-    config: {
-        iceServers: [
-            { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun1.l.google.com:19302' }
-        ]
-    }
-});
+    </script>
 </body>
 </html>
